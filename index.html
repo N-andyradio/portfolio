@@ -4,10 +4,140 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jinwoo Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 </head>
 <body>
-    <h1>Hello</h1>    
+    <!-- Chrome effect for the big name (used by CSS) -->
+    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="star-gradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset="0.45" stop-color="#8a8e93"/>
+                <stop offset="0.6" stop-color="#f4f5f6"/>
+                <stop offset="1" stop-color="#5d6166"/>
+            </linearGradient>
+            <filter id="chrome" x="-3%" y="-8%" width="106%" height="116%" color-interpolation-filters="sRGB">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="blur"/>
+                <feDiffuseLighting in="blur" surfaceScale="13" diffuseConstant="1.1" lighting-color="#ffffff" result="diffuse">
+                    <feDistantLight class="chrome-light" azimuth="250" elevation="40"/>
+                </feDiffuseLighting>
+                <feComponentTransfer in="diffuse" result="metal">
+                    <feFuncR type="table" tableValues="0.03 0.4 0.96 0.12 0.03 0.5 1 0.62 0.16 0.88 1"/>
+                    <feFuncG type="table" tableValues="0.03 0.41 0.96 0.13 0.04 0.51 1 0.63 0.17 0.89 1"/>
+                    <feFuncB type="table" tableValues="0.05 0.44 0.98 0.15 0.06 0.54 1 0.66 0.2 0.91 1"/>
+                </feComponentTransfer>
+                <feSpecularLighting in="blur" surfaceScale="13" specularConstant="1.2" specularExponent="34" lighting-color="#ffffff" result="shine">
+                    <feDistantLight class="chrome-light" azimuth="250" elevation="52"/>
+                </feSpecularLighting>
+                <feComposite in="metal" in2="SourceGraphic" operator="arithmetic" k1="1.55" k2="0.12" result="face"/>
+                <feComposite in="shine" in2="face" operator="arithmetic" k2="0.8" k3="1" result="final"/>
+                <feComposite in="final" in2="SourceAlpha" operator="in"/>
+            </filter>
+        </defs>
+    </svg>
+
+    <header class="header">
+        <a href="#hero" class="logo">Jinwoo</a>
+
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+            <span class="menu-bar"></span>
+            <span class="menu-bar"></span>
+            <span class="menu-bar"></span>
+        </button>
+
+        <nav id="nav" class="nav" aria-label="Main">
+            <ul class="nav-list">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Works</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button type="button" class="theme-toggle btn-steel">Lights on</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <p class="hero-meta">Web development portfolio<br>Seoul, 2026</p>
+
+            <div class="hero-name-wrap" aria-hidden="true">
+                <svg class="star" viewBox="0 0 40 40"><path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z" fill="url(#star-gradient)"/></svg>
+                <span class="hero-name">Jinwoo</span>
+                <svg class="star" viewBox="0 0 40 40"><path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z" fill="url(#star-gradient)"/></svg>
+            </div>
+            <h1 class="visually-hidden">Jinwoo, web developer</h1>
+
+            <a href="#projects" class="btn btn-steel hero-cta">See my work</a>
+        </section>
+
+        <section id="about" class="about reveal">
+            <h2 class="section-title">About</h2>
+            <div class="about-inner">
+                <img src="images/profile.jpg" alt="Portrait of Jinwoo" class="about-img">
+                <p class="about-text">
+                    Hi, I am Jinwoo. I am learning web development with HTML, CSS and JavaScript,
+                    and I like making things that look sharp and feel good to use.
+                </p>
+            </div>
+        </section>
+
+        <section id="skills" class="skills reveal">
+            <h2 class="section-title">Skills</h2>
+            <ul class="skills-list">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Git</li>
+                <li>GitHub</li>
+            </ul>
+        </section>
+
+        <section id="projects" class="projects reveal">
+            <div class="projects-head">
+                <h2 class="section-title">Works</h2>
+                <p class="projects-sub">Pulled live from GitHub</p>
+            </div>
+            <div class="projects-filter" aria-label="Filter by language"></div>
+            <div class="projects-status" aria-live="polite"></div>
+            <ul class="projects-list"></ul>
+        </section>
+
+        <section id="contact" class="contact reveal">
+            <h2 class="section-title">Contact</h2>
+            <form class="contact-form" novalidate>
+                <div class="form-field">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" autocomplete="name">
+                    <p class="form-error" id="name-error"></p>
+                </div>
+                <div class="form-field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email">
+                    <p class="form-error" id="email-error"></p>
+                </div>
+                <div class="form-field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5"></textarea>
+                    <p class="form-error" id="message-error"></p>
+                </div>
+                <button type="submit" class="btn btn-steel">Send message</button>
+                <p class="form-success" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Jinwoo</p>
+        <ul class="footer-links">
+            <li><a href="https://github.com/N-andyradio" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+    </footer>
+
+    <button type="button" class="scroll-top" aria-label="Back to top">Top</button>
 </body>
 </html>
